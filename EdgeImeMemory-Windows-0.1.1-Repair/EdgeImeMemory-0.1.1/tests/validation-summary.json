@@ -1,0 +1,10 @@
+{
+  "version": "0.1.1",
+  "extensionSimulatedTests": {
+    "passed": 15,
+    "failed": 0
+  },
+  "windowsCompilationTested": false,
+  "windowsRuntimeTested": false,
+  "notes": "Native logic tests and real local pipe handshake are run on the target Windows computer."
+}

@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>网站输入法记忆</title><link rel="stylesheet" href="ui.css"></head>
+<body class="popup">
+  <header class="brand"><img src="icons/icon48.png" alt=""><div><h1>网站输入法记忆</h1><p class="muted tiny">微软拼音 · Edge</p></div></header>
+  <section class="site"><p class="label">当前网站</p><p id="host" class="text-break">正在读取…</p><div class="row between space-sm"><span class="muted tiny">保存的输入状态</span><span id="mode" class="mode">—</span></div></section>
+  <div class="status-line"><span id="dot" class="dot"></span><span id="status">正在连接…</span></div>
+  <p id="error" role="alert" class="notice error tiny spaced hidden"></p>
+  <div class="buttons spaced"><button id="toggle">暂停记忆</button><button id="forget">忘记此网站</button></div>
+  <button id="setup" class="primary spaced" style="width:100%">检查与设置</button>
+  <button id="reconnect" class="small spaced" style="width:100%">重新连接后台</button>
+  <footer>打开网页后，点击输入框即可恢复。按 Shift 改变状态后，会更新该网站的记忆。</footer>
+  <script type="module" src="popup.js"></script>
+</body></html>

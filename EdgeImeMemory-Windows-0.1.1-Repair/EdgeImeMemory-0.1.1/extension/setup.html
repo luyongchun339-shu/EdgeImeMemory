@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>网站输入法记忆 · 首次检查</title><link rel="stylesheet" href="ui.css"></head>
+<body><main class="page">
+  <header><div class="row between"><div class="brand"><img src="icons/icon48.png" alt=""><div><h1>网站输入法记忆</h1><p class="muted">让每个网站记住你最后使用的中英文状态</p></div></div><span id="connection" class="pill warn">正在连接后台</span></div><p class="intro">先确认程序能读取你电脑上微软拼音的“中／英”状态。完成后，在普通网页输入框中手动按 Shift，程序会记住该网站的选择，并在下次进入输入框时恢复。</p></header>
+  <div id="globalError" role="alert" class="notice error hidden"></div>
+  <div class="grid">
+    <section class="card stack">
+      <div class="cardhead"><h2>首次识别检查</h2><span id="calibrationPill" class="pill warn">尚未检查</span></div>
+      <div id="connectHelp" class="notice warn hidden">尚未连接 Windows 后台程序。请先双击下载包中的 <strong>Install.exe</strong> 完成安装，再点下方按钮。<div class="space-sm"><button id="reconnect" class="small">重新连接后台</button></div></div>
+      <div class="step"><span class="number">1</span><p>点击下面的输入框，确认正在使用<strong>微软拼音</strong>。按 Shift，使任务栏显示<strong>“中”</strong>。</p></div>
+      <textarea id="testInput" aria-label="输入法识别检查输入框" placeholder="点击这里，再按 Shift 切换中英文。无需输入文字。" spellcheck="false" autocomplete="off"></textarea>
+      <p class="tiny muted">松开按键后等半秒，再点“记录中文”。如果拼音候选框弹出，先按 Esc 关闭。记录按钮会保留此输入框的焦点。</p>
+      <div class="capture-grid">
+        <div class="capture"><p><strong>任务栏显示“中”</strong></p><button id="captureZh">记录“中文”</button><pre id="sampleZh">尚未记录</pre></div>
+        <div class="capture"><p><strong>任务栏显示“英”</strong></p><button id="captureEn">记录“英文”</button><pre id="sampleEn">尚未记录</pre></div>
+      </div>
+      <div class="step"><span class="number">2</span><p>在同一个输入框按 Shift，使任务栏显示<strong>“英”</strong>，松开按键后等半秒，再点<strong>“记录英文”</strong>。</p></div>
+      <div class="live"><div class="row between"><span class="label">当前检查状态</span><code id="raw">等待读取</code></div><p id="liveStatus" class="tiny muted space-sm">请点击上面的输入框。</p></div>
+      <div id="captureMessage" role="status" class="message-space tiny"></div>
+      <div class="row"><button id="saveCalibration" class="primary">保存并启用</button><button id="resetCaptures">重新记录</button></div>
+      <p class="testing">此版本已进行代码与逻辑检查，仍需在你的 Windows／Edge 上完成这一步实机确认。若两次状态无法区分，程序会报告失败并停止自动切换。</p>
+    </section>
+    <aside class="stack">
+      <section class="card stack"><h2>完成后这样使用</h2><div class="step"><span class="number">1</span><p>重新加载已打开的普通网页，确保扩展开始运行。</p></div><div class="step"><span class="number">2</span><p>在 ChatGPT 输入框中按 Shift 选中文，等待约一秒。</p></div><div class="step"><span class="number">3</span><p>在另一个网站的输入框中选英文，等待约一秒。来回切换网站并点击输入框，检查是否恢复各自的状态。</p></div><div class="notice tiny">同一网站的不同页面共享记忆，例如 ChatGPT 的不同对话。主域名与子域名分别记录。记录会保留到下次打开 Edge。</div></section>
+      <section class="card stack"><h2>运行设置</h2><div class="row between"><span id="enabledLabel">自动记忆</span><button id="toggle" class="small">暂停记忆</button></div><label for="strategy">恢复方式</label><select id="strategy"><option value="auto">自动：先调用输入法接口，失败时试一次 Shift</option><option value="ime">仅调用输入法接口</option><option value="shift">仅使用一次 Shift 切换</option></select><p class="tiny muted">默认选“自动”。只有状态已识别且与保存值不同时才切换。不会持续把你手动选择的状态改回去。</p><p class="tiny muted">请暂停 InputTip、KeyLayoutAutoSwitch 中的自动切换规则，避免多个程序互相改变状态。</p></section>
+      <section class="card stack"><h2>诊断</h2><p class="tiny muted">识别或恢复失败时，复制诊断信息发给我。信息包含版本和输入法读值，不含网页地址、网页标题、输入文字或网站记录列表。</p><button id="copyDiagnostics">复制诊断信息</button><p id="copyMessage" class="tiny muted" role="status"></p><details><summary>查看诊断文本</summary><pre id="diagnosticText" class="space-sm">点击“复制诊断信息”后显示。</pre></details></section>
+    </aside>
+    <section class="card full"><div class="cardhead"><h2>本机已记住的网站 <span id="memoryCount" class="pill">0</span></h2><button id="clearMemories" class="small danger">清空所有记录</button></div><input id="filter" type="search" aria-label="筛选网站" placeholder="按网站域名筛选"><div id="memoryList" class="memory-list"></div><p class="tiny muted spaced">只保存完整域名、中英文状态及更新时间。InPrivate、地址栏、密码框和 Edge 内部页面不参与记忆。</p></section>
+  </div>
+  <footer>版本 <span id="version">0.1.1</span> · 本机运行，无云端上传 · 建议只在一个 Edge 个人资料中安装本扩展。</footer>
+</main><script type="module" src="setup.js"></script></body></html>

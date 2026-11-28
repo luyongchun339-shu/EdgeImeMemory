@@ -1,0 +1,14 @@
+This package contains original application source and managed .NET Framework
+executables compiled from that source. It does not bundle Mono, Python,
+AutoHotkey, a browser, or Microsoft .NET Framework itself.
+
+Windows executables reference Windows' installed .NET Framework 4.x,
+System.Web.Extensions, and (for the installer) Windows Forms and System.Drawing.
+Those platform components are subject to their respective platform licenses.
+
+Build-time compiler: Mono 6.12, obtained from official Debian trixie packages.
+The build tools are not part of this distribution.
+
+Microsoft Edge, Windows and Microsoft Pinyin are trademarks or product names
+of their respective owners. This project is an independent personal tool and
+is not an official Microsoft product.
